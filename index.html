@@ -2,15 +2,16 @@
 <html lang="ar" dir="rtl"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#3b1d78"><title>مرسم نون</title>
+<link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="icon" href="icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="مرسم نون"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
 html,body{margin:0;height:100%;overflow:hidden;overscroll-behavior:none;font-family:Cairo,Tahoma,"Segoe UI",sans-serif;color:#fff}
 body{background:radial-gradient(circle at 15% 10%,#ff7eb3 0,transparent 40%),radial-gradient(circle at 90% 90%,#38bdf8 0,transparent 40%),linear-gradient(160deg,#2b1055,#5b2a9d 55%,#8b3fb8);display:flex;flex-direction:column;height:100dvh}
 button{font:inherit;color:inherit;border:0;cursor:pointer}
 .glass{background:rgba(255,255,255,.14);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.22)}
-header{display:flex;align-items:center;gap:6px;padding:8px 10px;padding-top:max(8px,env(safe-area-inset-top))}
-header h1{font-size:18px;margin:0;flex:1;white-space:nowrap;text-shadow:0 2px 8px rgba(0,0,0,.3)}
-.ib{width:40px;height:40px;border-radius:13px;font-size:19px;display:grid;place-items:center;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.25);flex:none}
+header{display:flex;align-items:center;gap:5px;padding:8px 8px;padding-top:max(8px,env(safe-area-inset-top))}
+header h1{font-size:17px;margin:0;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-shadow:0 2px 8px rgba(0,0,0,.3)}
+.ib{width:38px;height:38px;border-radius:12px;font-size:18px;display:grid;place-items:center;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.25);flex:none}
 .ib:active{transform:scale(.92)}.ib:disabled{opacity:.35}
 #stage{flex:1;min-height:0;display:grid;place-items:center;touch-action:none;padding:4px}
 #wrap{position:relative;border-radius:14px;box-shadow:0 10px 40px rgba(0,0,0,.45),0 0 0 4px rgba(255,255,255,.35);overflow:hidden;background:#fff}
@@ -192,5 +193,6 @@ mk('⬇️ تنزيل صورة على الموبايل','alt',async()=>{const b=
 if(navigator.canShare)mk('📤 مشاركة','alt',async()=>{const b=await blob(),f=new File([b],'noon-drawing.png',{type:'image/png'});try{if(navigator.canShare({files:[f]}))await navigator.share({files:[f]})}catch(e){}closeM()});
 modal('حفظ الرسمة',d)};
 // init
+if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
 (function(){white();const a=localStorage.getItem('noon-auto');const done=()=>{hist=[cx.getImageData(0,0,W,H)];hi=0;ui()};if(a){const i=new Image();i.onload=()=>{cx.drawImage(i,0,0,W,H);done()};i.onerror=done;i.src=a}else done();fit();ui()})();
 </script></body></html>
