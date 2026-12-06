@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#3b1d78"><title>مرسم نون</title>
-<link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="icon" href="icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="مرسم نون"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="مرسم نون"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
 html,body{margin:0;height:100%;overflow:hidden;overscroll-behavior:none;font-family:Cairo,Tahoma,"Segoe UI",sans-serif;color:#fff}
@@ -192,6 +192,14 @@ mk('🖼️ حفظ في رسوماتي','',async()=>{await saveGallery();closeM(
 mk('⬇️ تنزيل صورة على الموبايل','alt',async()=>{const b=await blob(),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='noon-drawing.png';document.body.appendChild(a);a.click();a.remove();closeM();toast('جاري التنزيل ⬇️')});
 if(navigator.canShare)mk('📤 مشاركة','alt',async()=>{const b=await blob(),f=new File([b],'noon-drawing.png',{type:'image/png'});try{if(navigator.canShare({files:[f]}))await navigator.share({files:[f]})}catch(e){}closeM()});
 modal('حفظ الرسمة',d)};
+// PWA icons generated in-page
+(function(){const svg="<svg width=\"512\" height=\"512\" viewBox=\"0 0 512 512\" xmlns=\"http://www.w3.org/2000/svg\"><defs><linearGradient id=\"g\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0\" stop-color=\"#ff7eb3\"/><stop offset=\".5\" stop-color=\"#8b3fb8\"/><stop offset=\"1\" stop-color=\"#2b1055\"/></linearGradient><linearGradient id=\"r\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"0\"><stop offset=\"0\" stop-color=\"#fde047\"/><stop offset=\".5\" stop-color=\"#34d399\"/><stop offset=\"1\" stop-color=\"#38bdf8\"/></linearGradient></defs><rect width=\"512\" height=\"512\" fill=\"url(#g)\"/><path d=\"M256 120c-84 0-146 56-146 128 0 76 62 140 140 140 30 0 40-18 30-36-12-22 2-44 30-44h28c34 0 54-22 54-52 0-80-56-136-136-136z\" fill=\"#fff\"/><circle cx=\"190\" cy=\"215\" r=\"24\" fill=\"#dc2626\"/><circle cx=\"252\" cy=\"178\" r=\"24\" fill=\"#fbbf24\"/><circle cx=\"320\" cy=\"196\" r=\"24\" fill=\"#16a34a\"/><circle cx=\"170\" cy=\"290\" r=\"24\" fill=\"#2563eb\"/><circle cx=\"232\" cy=\"330\" r=\"24\" fill=\"#a855f7\"/><path d=\"M330 400 C 380 330 400 290 430 250\" stroke=\"url(#r)\" stroke-width=\"30\" stroke-linecap=\"round\" fill=\"none\"/><path d=\"M395 120 L440 75 q18 -14 34 2 q14 16 0 34 L430 156 z\" fill=\"#fde047\" stroke=\"#fff\" stroke-width=\"6\"/></svg>";const im=new Image();im.onload=()=>{const mk=n=>{const c=document.createElement('canvas');c.width=c.height=n;c.getContext('2d').drawImage(im,0,0,n,n);return c.toDataURL('image/png')};const i192=mk(192),i512=mk(512),i180=mk(180);
+const add=(rel,href,extra)=>{const l=document.createElement('link');l.rel=rel;l.href=href;if(extra)l.sizes=extra;document.head.appendChild(l)};
+add('apple-touch-icon',i180,'180x180');add('icon',i192);
+const base=location.href.split('#')[0].split('?')[0].replace(/[^/]*$/,'');
+const man={name:'مرسم نون',short_name:'مرسم نون',lang:'ar',dir:'rtl',start_url:base,scope:base,display:'standalone',orientation:'portrait',background_color:'#2b1055',theme_color:'#3b1d78',icons:[{src:i192,sizes:'192x192',type:'image/png',purpose:'any maskable'},{src:i512,sizes:'512x512',type:'image/png',purpose:'any maskable'}]};
+add('manifest',URL.createObjectURL(new Blob([JSON.stringify(man)],{type:'application/manifest+json'})))};
+im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg)})();
 // init
 if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
 (function(){white();const a=localStorage.getItem('noon-auto');const done=()=>{hist=[cx.getImageData(0,0,W,H)];hi=0;ui()};if(a){const i=new Image();i.onload=()=>{cx.drawImage(i,0,0,W,H);done()};i.onerror=done;i.src=a}else done();fit();ui()})();
